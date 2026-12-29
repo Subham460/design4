@@ -1,0 +1,16 @@
+import { chromium } from "playwright";
+import { startServer } from "../tools/serve.mjs";
+const s = await startServer({ port: 4195 });
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+const page = await ctx.newPage();
+await page.goto(s.base + "/design4/pharmacy/", { waitUntil: "networkidle" });
+await page.evaluate(() => document.fonts.ready);
+await page.click("[data-nav-toggle]");
+await page.waitForTimeout(400);
+console.log(await page.evaluate(() => ({ expanded: document.querySelector("[data-nav-toggle]").getAttribute("aria-expanded"), cls: document.documentElement.className, focus: document.activeElement.textContent.trim().slice(0, 40), panel: document.querySelector("#site-menu").getBoundingClientRect().toJSON() })));
+await page.screenshot({ path: "/tmp/opencode/shots/menu-390.png" });
+await page.keyboard.press("Escape");
+await page.waitForTimeout(300);
+console.log(await page.evaluate(() => ({ expanded: document.querySelector("[data-nav-toggle]").getAttribute("aria-expanded"), cls: document.documentElement.className, focus: document.activeElement.getAttribute("data-nav-toggle") !== null })));
+await browser.close(); await s.close();

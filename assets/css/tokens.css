@@ -1,0 +1,69 @@
+/* Design 4 — "Ductus: the tutor's table" for the Awadh Hospital Pharmacy public record.
+ * Colour, type and spacing tokens. No external imports, no runtime dependencies.
+ * All colour literals used anywhere in the site live in this file (QA enforces it). */
+
+:root {
+  /* core palette */
+  --ink: #1f1d1a;
+  --pencil: #635d55;
+  --red: #b8321e;
+  --paper: #fbf5ec;
+  --mount: #fffdf8;
+  --hl: #f3ec74;
+
+  /* the four bands: blue, green, ochre and red pen (red is reserved for contact + pen marks) */
+  --blue: #3049b4;
+  --green: #2d8c58;
+  --ochre: #d89b2b;
+  --red-pen: #b8321e;
+
+  /* tints derived from the bands, only ever used behind ink text */
+  --blue-tint: #dfe4f5;
+  --green-tint: #dcecdf;
+  --ochre-tint: #f7e8c9;
+  --red-tint: #f6dfd8;
+  --hl-wash: #f9f2c8;
+
+  /* ink / paper translucency — hairlines, grids, quiet fills */
+  --ink-26: rgba(31, 29, 26, 0.26);
+  --ink-14: rgba(31, 29, 26, 0.14);
+  --ink-08: rgba(31, 29, 26, 0.08);
+  --ink-05: rgba(31, 29, 26, 0.05);
+  --ink-03: rgba(31, 29, 26, 0.03);
+  --grid-line: rgba(31, 29, 26, 0.055);
+  --paper-26: rgba(251, 245, 236, 0.26);
+  --paper-14: rgba(251, 245, 236, 0.14);
+  --paper-08: rgba(251, 245, 236, 0.08);
+
+  /* text on ink sections */
+  --on-ink: #fbf5ec;
+  --on-ink-muted: #c9c0b2;
+  --on-ink-soft: #a79e91;
+  --grid-line-on-ink: rgba(251, 245, 236, 0.075);
+
+  /* type */
+  --font-display: "Kalnia", "Noto Serif Devanagari", Georgia, "Times New Roman", serif;
+  --font-body: "Miranda Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Playwrite US Trad", "Miranda Sans", "Noto Sans Devanagari", cursive;
+
+  /* fluid measures */
+  --gutter: clamp(20px, 5vw, 72px);
+  --bar-h: 68px;
+  --section-y: clamp(72px, 14vh, 148px);
+  --section-y-xl: clamp(88px, 18vh, 180px);
+  --grid-size: 56px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 0.35s;
+
+  /* radii — pills are 999px, the menu button is 4px, everything else square */
+  --r-pill: 999px;
+  --r-key: 4px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --bar-h: 62px;
+  }
+}

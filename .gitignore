@@ -1,0 +1,14 @@
+# local tooling / environment
+node_modules/
+.config/
+sample_data/
+*.log
+
+# local QA artifacts
+qa-output/
+qa-shots/
+test-results/
+playwright-report/
+.DS_Store
+__pycache__/
+*.pyc

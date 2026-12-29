@@ -1,0 +1,22 @@
+{
+  "name": "design4-awadh-public-record",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Awadh Hospital Pharmacy public record — Ductus 'tutor's table' design system (design4)",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "assets:qr": "node tools/generate-qr.mjs",
+    "assets:poster": "node tools/build-poster.mjs",
+    "test": "node tools/qa.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "jsqr": "^1.4.0",
+    "playwright": "^1.49.0",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.33.5"
+  }
+}
